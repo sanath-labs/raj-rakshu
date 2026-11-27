@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Jost", system-ui, sans-serif;
+    background: #FBF5EA;
+    color: #4A1C28;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+  ::selection { background: rgba(212,175,55,.3); color: #4A1C28; }
+}
+
+/* scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #FBF5EA; }
+::-webkit-scrollbar-thumb { background: rgba(168,122,46,.4); border-radius: 3px; }
+
+/* door 3D perspective */
+.perspective-door { perspective: 1200px; }
+.door-panel {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  transition: transform 1.8s cubic-bezier(.4,0,.2,1);
+}
+.door-panel.left { transform-origin: left center; }
+.door-panel.right { transform-origin: right center; }
+.door-panel.left.open { transform: rotateY(-105deg); }
+.door-panel.right.open { transform: rotateY(105deg); }
+
+/* image placeholder */
+.img-placeholder {
+  background: linear-gradient(135deg, #F7E7CE 0%, #F5F0E1 50%, #FFFDD0 100%);
+  display: flex; align-items: center; justify-content: center;
+  color: #A87A2E; font-family: "Jost", sans-serif; font-size: 14px;
+}
+
+/* floating petals */
+@keyframes petal-fall {
+  0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.8; }
+  90% { opacity: 0.6; }
+  100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+/* music bars */
+.music-bar { animation: music-bar-anim 0.8s ease-in-out infinite; }
+.music-bar:nth-child(2) { animation-delay: 0.2s; }
+.music-bar:nth-child(3) { animation-delay: 0.4s; }
+.music-bar:nth-child(4) { animation-delay: 0.1s; }
+@keyframes music-bar-anim {
+  0%, 100% { height: 4px; }
+  50% { height: 16px; }
+}
+
+/* section divider */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(168,122,46,.35) 20%, rgba(168,122,46,.5) 50%, rgba(168,122,46,.35) 80%, transparent);
+}
+
+/* reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
