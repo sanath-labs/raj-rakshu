@@ -1,0 +1,82 @@
+import { useEffect, useRef, useState } from "react";
+import { Music, VolumeX } from "lucide-react";
+import { weddingData } from "../config/weddingData";
+
+interface MusicPlayerProps {
+  autoStart?: boolean;
+}
+
+export default function MusicPlayer({ autoStart = false }: MusicPlayerProps) {
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+
+  useEffect(() => {
+    const audio = new Audio(weddingData.music.src);
+    audio.loop = true;
+    audio.volume = 0.5;
+    audioRef.current = audio;
+
+    if (autoStart) {
+      audio
+        .play()
+        .then(() => setIsPlaying(true))
+        .catch(() => setIsPlaying(false));
+    }
+
+    return () => {
+      audio.pause();
+      audioRef.current = null;
+    };
+  }, [autoStart]);
+
+  const togglePlay = async () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    if (isPlaying) {
+      audio.pause();
+      setIsPlaying(false);
+    } else {
+      try {
+        await audio.play();
+        setIsPlaying(true);
+      } catch {
+        setIsPlaying(false);
+      }
+    }
+  };
+
+  return (
+    <button
+      onClick={togglePlay}
+      aria-label={isPlaying ? "Pause background music" : "Play background music"}
+      title={isPlaying ? "Pause Music" : "Play Music"}
+      className="fixed bottom-5 right-5 z-30 flex items-center gap-2.5 px-4 py-3 rounded-full bg-maroon-dark/80 backdrop-blur-md text-champagne border border-gold/40 shadow-xl hover:bg-maroon-dark transition-all"
+    >
+      {isPlaying ? (
+        <>
+          <div className="flex items-end gap-0.5 h-4">
+            <span className="w-0.5 bg-gold-light rounded-full music-bar" />
+            <span className="w-0.5 bg-gold-light rounded-full music-bar" />
+            <span className="w-0.5 bg-gold-light rounded-full music-bar" />
+            <span className="w-0.5 bg-gold-light rounded-full music-bar" />
+          </div>
+          <span className="text-xs font-sans tracking-wider uppercase hidden sm:inline">
+            Playing
+          </span>
+        </>
+      ) : (
+        <>
+          {audioRef.current ? (
+            <Music className="w-4 h-4 text-gold-light" />
+          ) : (
+            <VolumeX className="w-4 h-4 text-gold-light" />
+          )}
+          <span className="text-xs font-sans tracking-wider uppercase hidden sm:inline">
+            Music
+          </span>
+        </>
+      )}
+    </button>
+  );
+}
