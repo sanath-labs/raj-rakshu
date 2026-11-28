@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Music, VolumeX } from "lucide-react";
 import { weddingData } from "../config/weddingData";
+import { resolveAsset } from "../utils/assets";
 
 interface MusicPlayerProps {
   autoStart?: boolean;
@@ -11,9 +12,10 @@ export default function MusicPlayer({ autoStart = false }: MusicPlayerProps) {
   const [isPlaying, setIsPlaying] = useState(false);
 
   useEffect(() => {
-    const audio = new Audio(weddingData.music.src);
+    if (!weddingData.music.enabled) return;
+    const audio = new Audio(resolveAsset(weddingData.music.src));
     audio.loop = true;
-    audio.volume = 0.5;
+    audio.volume = weddingData.music.volume ?? 0.5;
     audioRef.current = audio;
 
     if (autoStart) {
@@ -28,6 +30,8 @@ export default function MusicPlayer({ autoStart = false }: MusicPlayerProps) {
       audioRef.current = null;
     };
   }, [autoStart]);
+
+  if (!weddingData.music.enabled) return null;
 
   const togglePlay = async () => {
     const audio = audioRef.current;

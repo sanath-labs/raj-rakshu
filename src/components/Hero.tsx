@@ -1,161 +1,93 @@
-import { useState, useMemo } from "react";
-import { motion } from "framer-motion";
-import { ChevronDown } from "lucide-react";
-import { weddingData } from "../config/weddingData";
+import type { RefObject } from 'react'
+import { motion, useReducedMotion } from 'framer-motion'
+import type { Variants } from 'framer-motion'
+import { weddingData } from '../config/weddingData'
+import { resolveAsset } from '../utils/assets'
+import { formatWeddingDate, formatWeddingTime } from '../utils/date'
+import type { Phase } from '../types/phase'
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.25,
-      delayChildren: 0.4,
+interface HeroProps {
+  phase: Phase
+  /** The video lands on this card. App.tsx passes the same ref to the intro. */
+  cardRef: RefObject<HTMLDivElement>
+}
+
+export default function Hero({ phase, cardRef }: HeroProps) {
+  const { couple, wedding, hero, intro } = weddingData
+  const reduceMotion = useReducedMotion()
+  const shown = phase === 'revealing' || phase === 'site'
+
+  const container: Variants = {
+    hidden: {},
+    show: {
+      transition: {
+        // wait until the video is nearly home, then bring the words in one by one
+        delayChildren: reduceMotion ? 0 : 1.0,
+        staggerChildren: reduceMotion ? 0 : 0.16,
+      },
     },
-  },
-};
-
-const childVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.9, ease: "easeOut" },
-  },
-};
-
-export default function Hero() {
-  const [imgFailed, setImgFailed] = useState(false);
-
-  const formattedDate = useMemo(() => {
-    try {
-      const d = new Date(weddingData.weddingDate);
-      return d.toLocaleDateString("en-US", {
-        weekday: "long",
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-        timeZone: weddingData.timeZone || undefined,
-      });
-    } catch {
-      return weddingData.weddingDate;
-    }
-  }, []);
+  }
+  const item: Variants = {
+    hidden: { opacity: 0, y: reduceMotion ? 0 : 18 },
+    show: { opacity: 1, y: 0, transition: { duration: reduceMotion ? 0.2 : 0.8, ease: 'easeOut' } },
+  }
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background image (hidden element to detect load errors) */}
-      {weddingData.hero.backgroundImage && !imgFailed && (
-        <img
-          src={weddingData.hero.backgroundImage}
-          alt=""
-          onError={() => setImgFailed(true)}
-          className="absolute inset-0 w-full h-full object-cover"
-          loading="eager"
-        />
-      )}
-
-      {/* Fallback gradient when image is missing or fails */}
-      {(!weddingData.hero.backgroundImage || imgFailed) && (
-        <div className="absolute inset-0 bg-gradient-to-br from-maroon-dark via-[#5e1a2a] to-[#2d0d14]" />
-      )}
-
-      {/* Overlay gradient */}
-      <div className="absolute inset-0 bg-gradient-to-t from-maroon-dark/90 via-maroon-dark/50 to-transparent" />
-      <div className="absolute inset-0 bg-gradient-to-b from-maroon-dark/60 via-transparent to-maroon-dark/80" />
-
-      {/* Content */}
-      <motion.div
-        className="relative z-10 text-center px-6 md:px-8 max-w-4xl mx-auto"
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-      >
-        {/* Announcement */}
-        {weddingData.hero.announcement && (
-          <motion.p
-            variants={childVariants}
-            className="font-serif italic text-champagne text-lg md:text-2xl tracking-wide mb-6"
+    <section
+      id="home"
+      className="relative flex min-h-[100dvh] items-center justify-center overflow-hidden px-6 py-14 lg:px-16"
+    >
+      <div className="mx-auto grid w-full max-w-5xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
+        {/* the invitation card (the video becomes this) */}
+        <div className="relative mx-auto w-[78%] max-w-[360px] lg:justify-self-end">
+          <motion.div
+            aria-hidden
+            className="pointer-events-none absolute inset-0"
+            initial={false}
+            animate={{ opacity: phase === 'site' ? 1 : 0 }}
+            transition={{ duration: 0.7 }}
           >
-            {weddingData.hero.announcement}
+            <div className="arch absolute -inset-2 border border-champagne/70" />
+            <div className="arch absolute inset-0 shadow-card" />
+          </motion.div>
+          <div ref={cardRef} className="arch relative aspect-[9/14] w-full overflow-hidden bg-beige">
+            <img
+              src={resolveAsset(intro.endFrame)}
+              alt={intro.endFrameAlt}
+              className="h-full w-full object-cover"
+              draggable={false}
+            />
+          </div>
+        </div>
+
+        {/* names and date */}
+        <motion.div
+          className="text-center lg:text-left"
+          variants={container}
+          initial="hidden"
+          animate={shown ? 'show' : 'hidden'}
+        >
+          <motion.p variants={item} className="font-serif text-xl italic text-gold-dark">
+            {hero.announcement}
           </motion.p>
-        )}
-
-        {/* Decorative line */}
-        <motion.div
-          variants={childVariants}
-          className="flex items-center justify-center gap-4 mb-8"
-        >
-          <span className="block w-16 md:w-24 h-px bg-gradient-to-r from-transparent to-gold-dark/60" />
-          <span className="block w-2 h-2 rotate-45 border border-gold-dark/60" />
-          <span className="block w-16 md:w-24 h-px bg-gradient-to-l from-transparent to-gold-dark/60" />
-        </motion.div>
-
-        {/* Names */}
-        <motion.div variants={childVariants} className="mb-4">
-          <h1 className="font-script text-champagne text-6xl md:text-8xl leading-tight drop-shadow-lg">
-            {weddingData.bride.name}
-          </h1>
-        </motion.div>
-
-        <motion.div variants={childVariants} className="mb-4">
-          <span className="font-serif text-gold-dark text-3xl md:text-5xl italic">&amp;</span>
-        </motion.div>
-
-        <motion.div variants={childVariants} className="mb-8">
-          <h1 className="font-script text-champagne text-6xl md:text-8xl leading-tight drop-shadow-lg">
-            {weddingData.groom.name}
-          </h1>
-        </motion.div>
-
-        {/* Decorative line */}
-        <motion.div
-          variants={childVariants}
-          className="flex items-center justify-center gap-4 mb-8"
-        >
-          <span className="block w-16 md:w-24 h-px bg-gradient-to-r from-transparent to-gold-dark/60" />
-          <span className="block w-2 h-2 rotate-45 border border-gold-dark/60" />
-          <span className="block w-16 md:w-24 h-px bg-gradient-to-l from-transparent to-gold-dark/60" />
-        </motion.div>
-
-        {/* Subtitle */}
-        {weddingData.hero.subtitle && (
-          <motion.p
-            variants={childVariants}
-            className="font-serif italic text-champagne/80 text-base md:text-xl tracking-wide mb-6"
-          >
-            {weddingData.hero.subtitle}
+          <motion.h1 variants={item} className="mt-4 font-serif font-medium leading-[1.02] text-maroon">
+            <span className="block text-6xl sm:text-7xl">{couple.bride}</span>
+            <span className="my-2 block text-4xl italic text-rose sm:text-5xl">&amp;</span>
+            <span className="block text-6xl sm:text-7xl">{couple.groom}</span>
+          </motion.h1>
+          <motion.p variants={item} className="mx-auto mt-6 max-w-sm font-serif text-xl leading-snug text-maroon/90 lg:mx-0">
+            {hero.invitation}
           </motion.p>
-        )}
-
-        {/* Wedding date */}
-        <motion.p
-          variants={childVariants}
-          className="font-serif tracking-widest text-gold-light text-sm md:text-base uppercase"
-        >
-          {formattedDate}
-        </motion.p>
-      </motion.div>
-
-      {/* Scroll indicator */}
-      <motion.div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 cursor-pointer"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 2.5, duration: 1 }}
-        onClick={() =>
-          window.scrollTo({ top: window.innerHeight, behavior: "smooth" })
-        }
-      >
-        <span className="font-sans text-champagne/60 text-xs tracking-widest uppercase">
-          Scroll Down
-        </span>
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-        >
-          <ChevronDown className="w-6 h-6 text-champagne/60" />
+          <motion.div variants={item} className="mt-6">
+            <p className="font-serif text-2xl font-semibold text-maroon">
+              {formatWeddingDate(wedding.dateTime, wedding.timeZone)}
+            </p>
+            <p className="mt-1 text-sm text-maroon/75">
+              {formatWeddingTime(wedding.dateTime, wedding.timeZone)} in {wedding.city}
+            </p>
+          </motion.div>
         </motion.div>
-      </motion.div>
+      </div>
     </section>
-  );
+  )
 }

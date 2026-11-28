@@ -30,9 +30,13 @@ export default function RSVP() {
   };
 
   const whatsappText = encodeURIComponent(
-    `Hello! Regarding ${weddingData.bride.name} & ${weddingData.groom.name}'s wedding — ${
+    `Hello! Regarding ${weddingData.couple.bride} & ${weddingData.couple.groom}'s wedding — ${
       name ? `This is ${name}. ` : ""
-    }${attending === "no" ? "Regretfully unable to attend." : `Joyfully accepting (${guests} guest${Number(guests) > 1 ? "s" : ""}).`}`
+    }${
+      attending === "no"
+        ? "Regretfully unable to attend."
+        : `Joyfully accepting (${guests} guest${Number(guests) > 1 ? "s" : ""}).`
+    }`
   );
 
   return (
@@ -59,9 +63,7 @@ export default function RSVP() {
               <div className="w-14 h-14 mx-auto rounded-full bg-champagne flex items-center justify-center text-maroon mb-4">
                 <Heart className="w-7 h-7 fill-maroon/20" />
               </div>
-              <h3 className="font-serif text-2xl text-maroon-dark mb-2">
-                Thank you, {name}!
-              </h3>
+              <h3 className="font-serif text-2xl text-maroon-dark mb-2">Thank you, {name}!</h3>
               <p className="font-sans text-sm text-maroon-dark/75 mb-4">
                 Your response has been recorded locally.
               </p>
@@ -75,7 +77,7 @@ export default function RSVP() {
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-maroon-dark text-champagne text-sm font-sans hover:bg-maroon transition"
               >
                 <MessageCircle className="w-4 h-4" />
-                <span>Also Send on WhatsApp</span>
+                <span>Send on WhatsApp</span>
               </a>
             </motion.div>
           ) : (

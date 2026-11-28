@@ -1,15 +1,14 @@
-import { Sun, Palette, Music, Heart, Sparkles, Gem, Star, MapPin, Clock, Calendar } from "lucide-react";
-import { weddingData, type WeddingEvent } from "../config/weddingData";
+import { Sun, Palette, Music, Heart, Sparkles, MapPin, Clock, Calendar } from "lucide-react";
+import { weddingData, type EventId } from "../config/weddingData";
+import { formatWeddingDate, formatWeddingTime } from "../utils/date";
 import ScrollReveal from "./ScrollReveal";
 
-const iconMap: Record<WeddingEvent["icon"], typeof Heart> = {
-  sun: Sun,
-  palette: Palette,
-  music: Music,
-  heart: Heart,
-  sparkles: Sparkles,
-  gem: Gem,
-  star: Star,
+const fallbackIconMap: Record<EventId, typeof Heart> = {
+  haldi: Sun,
+  mehendi: Palette,
+  sangeet: Music,
+  wedding: Heart,
+  reception: Sparkles,
 };
 
 export default function Events() {
@@ -31,22 +30,24 @@ export default function Events() {
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {enabledEvents.map((ev, idx) => {
-            const Icon = iconMap[ev.icon] || Heart;
-            const dateStr = new Date(ev.date + "T00:00:00").toLocaleDateString("en-IN", {
-              weekday: "short",
-              day: "numeric",
-              month: "long",
-              year: "numeric",
-            });
+            const Icon = fallbackIconMap[ev.id] || Heart;
+            const dateStr = formatWeddingDate(ev.startsAt, weddingData.wedding.timeZone);
+            const timeStr = formatWeddingTime(ev.startsAt, weddingData.wedding.timeZone);
+            const mapsHref =
+              ev.mapsUrl ||
+              `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                `${ev.venueName}, ${ev.address}`
+              )}`;
+
             return (
-              <ScrollReveal key={ev.name + idx} delay={(idx % 3) * 0.1}>
+              <ScrollReveal key={ev.id} delay={(idx % 3) * 0.1}>
                 <div className="h-full flex flex-col justify-between bg-white/70 backdrop-blur-sm rounded-2xl p-7 border border-gold/25 shadow-sm hover:shadow-md transition-shadow">
                   <div>
                     <div className="w-12 h-12 rounded-full bg-champagne border border-gold/40 flex items-center justify-center text-gold-dark mb-5">
                       <Icon className="w-5 h-5" />
                     </div>
                     <h3 className="font-serif text-2xl font-semibold text-maroon-dark mb-3">
-                      {ev.name}
+                      {ev.title}
                     </h3>
                     <div className="space-y-1.5 text-sm font-sans text-gold-dark mb-4">
                       <p className="flex items-center gap-2">
@@ -55,10 +56,10 @@ export default function Events() {
                       </p>
                       <p className="flex items-center gap-2">
                         <Clock className="w-4 h-4 shrink-0" />
-                        <span>{ev.time}</span>
+                        <span>{timeStr}</span>
                       </p>
                     </div>
-                    <p className="font-serif font-medium text-maroon-dark">{ev.venue}</p>
+                    <p className="font-serif font-medium text-maroon-dark">{ev.venueName}</p>
                     <p className="font-sans text-xs text-maroon-dark/65 mb-3">{ev.address}</p>
                     <p className="font-sans text-sm text-maroon-dark/75 leading-relaxed">
                       {ev.description}
@@ -66,7 +67,7 @@ export default function Events() {
                   </div>
 
                   <a
-                    href={ev.mapsLink}
+                    href={mapsHref}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 mt-6 text-sm font-sans text-gold-dark underline underline-offset-4 hover:text-maroon transition"

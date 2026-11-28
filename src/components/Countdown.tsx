@@ -46,7 +46,7 @@ function GoldenDivider() {
 
 export default function Countdown() {
   const { days, hours, minutes, seconds, isComplete } = useCountdown(
-    weddingData.weddingDate
+    weddingData.wedding.dateTime
   );
 
   const timeUnits: TimeUnit[] = [

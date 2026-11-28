@@ -62,6 +62,38 @@
   background: linear-gradient(90deg, transparent, rgba(168,122,46,.35) 20%, rgba(168,122,46,.5) 50%, rgba(168,122,46,.35) 80%, transparent);
 }
 
+/* arch shape for the invitation card */
+.arch {
+  border-radius: 50% 50% 22px 22px / 32.142% 32.142% 22px 22px;
+}
+
+/* moving background (BackgroundFX) */
+@keyframes fx-rise {
+  0%   { transform: translate3d(0, 0, 0); opacity: 0; }
+  15%  { opacity: 0.8; }
+  85%  { opacity: 0.6; }
+  100% { transform: translate3d(24px, -115vh, 0); opacity: 0; }
+}
+@keyframes fx-drift-a {
+  0%, 100% { transform: translate3d(-6%, -5%, 0) scale(1); }
+  50%      { transform: translate3d(9%, 7%, 0) scale(1.15); }
+}
+@keyframes fx-drift-b {
+  0%, 100% { transform: translate3d(7%, 5%, 0) scale(1.1); }
+  50%      { transform: translate3d(-9%, -7%, 0) scale(0.95); }
+}
+@keyframes fx-spin {
+  to { transform: rotate(360deg); }
+}
+.fx-rise    { animation: fx-rise 20s linear infinite; }
+.fx-drift-a { animation: fx-drift-a 24s ease-in-out infinite; }
+.fx-drift-b { animation: fx-drift-b 28s ease-in-out infinite; }
+.fx-spin    { animation: fx-spin 180s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-anim { animation: none !important; }
+}
+
 /* reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }

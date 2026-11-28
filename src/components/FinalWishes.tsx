@@ -1,48 +1,39 @@
-import { useState } from "react";
-import { ArrowUp, Heart } from "lucide-react";
+import { ArrowUp } from "lucide-react";
 import { weddingData } from "../config/weddingData";
+import { formatWeddingDate } from "../utils/date";
 import ScrollReveal from "./ScrollReveal";
+import SafeImage from "./SafeImage";
 
 export default function FinalWishes() {
-  const [imgErr, setImgErr] = useState(false);
-
-  const formattedDate = new Date(weddingData.weddingDate).toLocaleDateString("en-IN", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: weddingData.timeZone,
-  });
+  const formattedDate = formatWeddingDate(
+    weddingData.wedding.dateTime,
+    weddingData.wedding.timeZone
+  );
 
   return (
     <footer className="py-20 md:py-28 px-6 md:px-8 bg-maroon-dark text-champagne text-center">
       <ScrollReveal className="max-w-2xl mx-auto">
         <div className="w-36 h-36 mx-auto rounded-full overflow-hidden border-2 border-gold/60 shadow-2xl mb-8 bg-maroon">
-          {imgErr ? (
-            <div className="w-full h-full flex items-center justify-center text-gold-light/60">
-              <Heart className="w-10 h-10" />
-            </div>
-          ) : (
-            <img
-              src={weddingData.couplePhoto}
-              alt={`${weddingData.bride.name} & ${weddingData.groom.name}`}
-              onError={() => setImgErr(true)}
-              className="w-full h-full object-cover"
-            />
-          )}
+          <SafeImage
+            src={weddingData.images.coupleMain}
+            alt={`${weddingData.couple.bride} & ${weddingData.couple.groom}`}
+            label={`${weddingData.couple.bride} & ${weddingData.couple.groom}`}
+            className="w-full h-full"
+          />
         </div>
 
         <p className="font-serif italic text-2xl md:text-3xl leading-relaxed text-champagne/95 mb-6">
-          {weddingData.finalMessage}
+          Your presence will make our celebration even more special.
         </p>
 
         <p className="font-sans text-xs uppercase tracking-[0.25em] text-gold-light/80 mb-2">
-          {weddingData.signoff}
+          With love
         </p>
         <p className="font-script text-4xl md:text-5xl text-gold-light mb-4">
-          {weddingData.bride.name} &amp; {weddingData.groom.name}
+          {weddingData.couple.bride} &amp; {weddingData.couple.groom}
         </p>
         <p className="font-serif tracking-widest text-sm text-champagne/70 mb-10">
-          {formattedDate} &bull; {weddingData.city}
+          {formattedDate} &bull; {weddingData.wedding.city}
         </p>
 
         <button

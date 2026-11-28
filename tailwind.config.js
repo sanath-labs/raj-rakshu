@@ -9,8 +9,12 @@ export default {
         cream: { DEFAULT: "#FBF5EA", light: "#FFFDD0", dark: "#F5F0E1" },
         maroon: { DEFAULT: "#800020", dark: "#4A1C28", deep: "#5C0A2D", light: "#6B2D3E" },
         blush: { DEFAULT: "#DE6FA1", soft: "#F4C2C2", light: "#FFE4E9" },
+        rose: "#B83A63",
         gold: { DEFAULT: "#D4AF37", soft: "rgba(168,122,46,.35)", light: "#F0D78C", dark: "#A87A2E", muted: "#C9A84C" },
         beige: { DEFAULT: "#F5F0E1", warm: "#E8DCC8" },
+      },
+      boxShadow: {
+        card: "0 30px 60px -20px rgba(74, 28, 40, 0.45)",
       },
       fontFamily: {
         serif: ['"Cormorant Garamond"', "Georgia", "serif"],

@@ -1,12 +1,13 @@
 import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronLeft, ChevronRight, Eye, X, Image as ImageIcon } from "lucide-react";
+import { ChevronLeft, ChevronRight, Eye, X } from "lucide-react";
 import { weddingData } from "../config/weddingData";
+import { resolveAsset } from "../utils/assets";
 import ScrollReveal from "./ScrollReveal";
+import SafeImage from "./SafeImage";
 
 export default function Gallery() {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-  const [failedImages, setFailedImages] = useState<Record<number, boolean>>({});
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
 
   const images = weddingData.gallery;
@@ -48,29 +49,23 @@ export default function Gallery() {
           <div className="w-24 h-px bg-gold/50 mx-auto mt-6" />
         </ScrollReveal>
 
-        {/* Masonry Columns */}
         <div className="columns-2 md:columns-3 gap-4">
-          {images.map((src, idx) => (
-            <ScrollReveal key={src + idx} delay={(idx % 3) * 0.1} className="mb-4 break-inside-avoid">
+          {images.map((item, idx) => (
+            <ScrollReveal
+              key={item.src + idx}
+              delay={(idx % 3) * 0.1}
+              className="mb-4 break-inside-avoid"
+            >
               <div
                 onClick={() => setSelectedIndex(idx)}
                 className="group relative rounded-xl overflow-hidden border border-gold/20 shadow-sm cursor-pointer bg-champagne/30"
               >
-                {failedImages[idx] ? (
-                  <div className="img-placeholder aspect-[3/4] flex-col gap-2 p-4 text-center">
-                    <ImageIcon className="w-8 h-8 opacity-50" />
-                    <span className="text-xs">Photo {idx + 1}</span>
-                    <span className="text-[11px] opacity-60">{src}</span>
-                  </div>
-                ) : (
-                  <img
-                    src={src}
-                    alt={`Pre-wedding moment ${idx + 1}`}
-                    loading="lazy"
-                    onError={() => setFailedImages((p) => ({ ...p, [idx]: true }))}
-                    className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                )}
+                <SafeImage
+                  src={item.src}
+                  alt={item.alt}
+                  label={item.alt}
+                  className="w-full aspect-[3/4] transition-transform duration-500 group-hover:scale-105"
+                />
                 <div className="absolute inset-0 bg-maroon-dark/0 group-hover:bg-maroon-dark/30 transition-colors flex items-center justify-center">
                   <Eye className="w-7 h-7 text-champagne opacity-0 group-hover:opacity-100 transition-opacity" />
                 </div>
@@ -80,7 +75,6 @@ export default function Gallery() {
         </div>
       </div>
 
-      {/* Lightbox */}
       <AnimatePresence>
         {selectedIndex !== null && (
           <motion.div
@@ -126,18 +120,11 @@ export default function Gallery() {
               onClick={(e) => e.stopPropagation()}
               className="max-w-4xl max-h-[85vh] flex items-center justify-center"
             >
-              {failedImages[selectedIndex] ? (
-                <div className="img-placeholder w-80 h-96 rounded-xl flex-col gap-2">
-                  <ImageIcon className="w-10 h-10 opacity-50" />
-                  <span>Photo {selectedIndex + 1}</span>
-                </div>
-              ) : (
-                <img
-                  src={images[selectedIndex]}
-                  alt={`Pre-wedding moment ${selectedIndex + 1}`}
-                  className="max-h-[85vh] max-w-full rounded-lg object-contain shadow-2xl"
-                />
-              )}
+              <img
+                src={resolveAsset(images[selectedIndex].src)}
+                alt={images[selectedIndex].alt}
+                className="max-h-[85vh] max-w-full rounded-lg object-contain shadow-2xl"
+              />
             </motion.div>
 
             <button
