@@ -86,17 +86,16 @@ export interface WeddingData {
 /* ------------------------------ data ------------------------------ */
 
 export const weddingData: WeddingData = {
-  // PLACEHOLDER names
   couple: {
-    bride: 'Bride Name',
-    groom: 'Groom Name',
+    bride: 'Rakshitha',
+    groom: 'Rajesh',
   },
 
-  // Main wedding date and time. Keep the +05:30 (India time) or change it to your time zone.
+  // Main wedding date and time (Muhurtha: Sunday, 13 December 2026 at 11:35 AM IST).
   wedding: {
-    dateTime: '2027-02-14T19:00:00+05:30',
+    dateTime: '2026-12-13T11:35:00+05:30',
     timeZone: 'Asia/Kolkata',
-    city: 'Golihole',
+    city: 'Byndooru, Udupi Dist.',
   },
 
   // The door opening video and its pictures (already added for you).
@@ -112,20 +111,20 @@ export const weddingData: WeddingData = {
 
   hero: {
     announcement: 'Together with our families',
-    invitation: 'Joyfully invite you to celebrate their wedding',
+    invitation: 'Request the pleasure of your company with family & friends on the occasion of their marriage',
   },
 
-  // Background music. Put your song at public/assets/music/wedding-song.mp3
+  // Background music. Put your song at public/assets/music/wedding-song.wav (or .mp3)
   music: {
     enabled: true,
-    src: '/assets/music/wedding-song.mp3',
-    volume: 0.5,
+    src: '/assets/music/wedding-song.wav',
+    volume: 0.45,
   },
 
   // Couple photos and transparent PNGs. Put files in public/assets/images/
   images: {
     coupleMain: '/assets/images/couple-main.jpg',
-    bride: '/assets/images/bride.png',
+    bride: 'couple.png',
     groom: '/assets/images/groom.png',
     family: '/assets/images/family.jpg',
   },
@@ -138,43 +137,70 @@ export const weddingData: WeddingData = {
     cornerDecoration: '/assets/decorations/corner-decoration.png',
   },
 
-  // PLACEHOLDER text
   invitationMessage: {
-    text: 'Two hearts, one beautiful journey, and a lifetime of memories to create.',
-    blessing: 'With the blessings of our families, we invite you to join us as we begin our forever.',
+    text: 'Request the pleasure of your company with family & friends on the occasion of the marriage of our son Chi. Ry. Rajesh with Chi. Sou. Rakshitha.',
+    blessing: 'With best compliments from Relatives & Friends • Presence in Blessings Only.',
   },
 
-  // PLACEHOLDER family names
+  // Family details from the invitation card
   family: {
-    bride: {
-      heading: "Bride's family",
-      fatherName: "Bride's Father Name",
-      motherName: "Bride's Mother Name",
-      note: 'Request the pleasure of your company',
-    },
     groom: {
-      heading: "Groom's family",
-      fatherName: "Groom's Father Name",
-      motherName: "Groom's Mother Name",
-      note: 'Request the pleasure of your company',
+      heading: "Groom's family • Niduvanki, Golihole",
+      fatherName: 'Sri Rama Gowda',
+      motherName: 'Smt. Parvathi',
+      note: 'Niduvanki, Golihole',
     },
-    message: 'With the blessings of our elders, we invite you to bless the couple on their wedding day.',
+    bride: {
+      heading: "Bride's family • Goragadde, Areshirooru",
+      fatherName: 'Sri Sanjeeva Gowda',
+      motherName: 'Smt. Sanjeeva Gowda',
+      note: 'Goragadde, Areshirooru',
+    },
+    message: 'With the blessings of our elders and families.',
   },
 
   // Add or delete entries as you like. Photo and video are optional files.
   loveStory: [
-    { title: 'How we met', date: 'Add date', description: 'PLACEHOLDER: write how you met.', photo: '/assets/images/story-01.jpg' },
-    { title: 'Our first meeting', date: 'Add date', description: 'PLACEHOLDER: write about your first meeting.', photo: '/assets/images/story-02.jpg' },
-    { title: 'Special memories', date: 'Add date', description: 'PLACEHOLDER: write a favourite memory.', photo: '/assets/images/story-03.jpg' },
-    { title: 'The engagement', date: 'Add date', description: 'PLACEHOLDER: write about the engagement.', photo: '/assets/images/story-04.jpg' },
-    { title: 'The wedding announcement', date: 'Add date', description: 'PLACEHOLDER: write about the announcement.', photo: '/assets/images/story-05.jpg' },
+    {
+      title: 'Two Paths Crossed',
+      date: 'Chapter I',
+      description: 'A chance beginning by the shore that quietly turned into the most meaningful chapter of our lives.',
+      photo: '/assets/images/story-01.jpg',
+    },
+    {
+      title: 'Golden Afternoons',
+      date: 'Chapter II',
+      description: 'Long walks, effortless laughter, and finding home in each other’s company.',
+      photo: '/assets/images/story-02.jpg',
+    },
+    {
+      title: 'Sacred Traditions',
+      date: 'Chapter III',
+      description: 'Walking side by side with the blessings of our elders and timeless traditions.',
+      photo: '/assets/images/story-03.jpg',
+    },
+    {
+      title: 'Written in Love',
+      date: 'Chapter IV',
+      description: 'Every quiet glance and shared smile brought us closer to our forever.',
+      photo: '/assets/images/story-04.jpg',
+    },
+    {
+      title: 'The Forever Promise',
+      date: 'Chapter V',
+      description: 'Surrounded by love and family, we are ready to begin our lifetime together.',
+      photo: '/assets/images/story-05.jpg',
+    },
   ],
 
   // Pre-wedding photos (JPG, JPEG, PNG or WEBP). Put files in public/assets/gallery/
   gallery: [
     { src: '/assets/gallery/photo-01.jpg', alt: 'Pre-wedding photo 1' },
     { src: '/assets/gallery/photo-02.jpg', alt: 'Pre-wedding photo 2' },
-    { src: '/assets/gallery/photo-03.png', alt: 'Pre-wedding photo 3' },
+    { src: '/assets/gallery/photo-04.jpg', alt: 'Pre-wedding photo 3' },
+    { src: '/assets/gallery/photo-05.jpg', alt: 'Pre-wedding photo 4' },
+    { src: '/assets/gallery/photo-07.jpg', alt: 'Pre-wedding photo 5' },
+    { src: '/assets/gallery/photo-08.jpg', alt: 'Pre-wedding photo 6' },
   ],
 
   // Pre-wedding videos (MP4). Put files in public/assets/videos/
@@ -186,18 +212,17 @@ export const weddingData: WeddingData = {
 
   // Set enabled to true only for the events you are having. Fill in your real dates and venues.
   events: [
-    { id: 'haldi', enabled: false, title: 'Haldi ceremony', startsAt: '2027-02-12T10:00:00+05:30', venueName: 'Venue name', address: 'Venue address', description: 'PLACEHOLDER description', icon: '/assets/decorations/haldi.png', mapsUrl: '' },
-    { id: 'mehendi', enabled: true, title: 'Mehendi ceremony', startsAt: '2027-02-12T16:00:00+05:30', venueName: 'Niduvanki', address: 'Niduvanki, Golihole', description: 'PLACEHOLDER description', icon: '/assets/decorations/mehendi.png', mapsUrl: 'https://maps.app.goo.gl/TxtRNTuScKwLpdPG7' },
-    { id: 'sangeet', enabled: true, title: 'Sangeet ceremony', startsAt: '2027-02-13T19:00:00+05:30', venueName: 'Niduvanki', address: 'Niduvanki, Golihole', description: 'PLACEHOLDER description', icon: '/assets/decorations/sangeet.png', mapsUrl: 'https://maps.app.goo.gl/TxtRNTuScKwLpdPG7' },
-    { id: 'wedding', enabled: true, title: 'Wedding ceremony', startsAt: '2027-02-14T19:00:00+05:30', venueName: 'Venue name', address: 'Venue address', description: 'PLACEHOLDER description', icon: '/assets/decorations/wedding.png', mapsUrl: '' },
-    { id: 'reception', enabled: true, title: 'Reception', startsAt: '2027-02-15T19:30:00+05:30', venueName: 'Venue name', address: 'Venue address', description: 'PLACEHOLDER description', icon: '/assets/decorations/reception.png', mapsUrl: '' },
+    { id: 'haldi', enabled: false, title: 'Haldi ceremony', startsAt: '2026-12-12T10:00:00+05:30', venueName: 'Groom Residency', address: 'Niduvanki, Golihole', description: 'Traditional haldi ceremony with family and friends.', icon: '/assets/decorations/haldi.png', mapsUrl: 'https://maps.app.goo.gl/mHuHHrdZpm135y7q6' },
+    { id: 'mehendi', enabled: true, title: 'Mehandhi ceremony', startsAt: '2026-12-12T18:30:00+05:30', venueName: 'Groom Residency', address: 'Niduvanki, Golihole', description: 'Saturday, 12 December 2026 at 6:30 p.m. — at Groom Residency.', icon: '/assets/decorations/mehendi.png', mapsUrl: 'https://maps.app.goo.gl/mHuHHrdZpm135y7q6' },
+    { id: 'sangeet', enabled: true, title: 'Sangeet ceremony', startsAt: '2026-12-12T20:00:00+05:30', venueName: 'Groom Residency', address: 'Niduvanki, Golihole', description: 'An evening of music, dance, and celebration at Groom Residency.', icon: '/assets/decorations/sangeet.png', mapsUrl: 'https://maps.app.goo.gl/mHuHHrdZpm135y7q6' },
+    { id: 'wedding', enabled: true, title: 'Wedding Muhurtha', startsAt: '2026-12-13T11:35:00+05:30', venueName: 'J. N. R. Kalamandira', address: 'Yadthare, Byndooru, Kundapur Taluk, Udupi Dist.', description: 'Sunday, 13 December 2026 — Muhurtha at 11:35 a.m. Presence in blessings only.', icon: '/assets/decorations/wedding.png', mapsUrl: '' },
   ],
 
   venue: {
-    name: 'Niduvanki, Golihole',
-    address: 'Niduvanki, Golihole, Karnataka',
-    mapsQuery: 'Niduvanki, Golihole',
-    directionsUrl: 'https://maps.app.goo.gl/TxtRNTuScKwLpdPG7',
+    name: 'J. N. R. Kalamandira',
+    address: 'Yadthare, Byndooru, Kundapur Taluk, Udupi Dist.',
+    mapsQuery: 'JNR Kalamandira, Yadthare, Byndoor, Udupi',
+    directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=JNR+Kalamandira,+Yadthare,+Byndoor,+Udupi',
   },
 
   // RSVP: with mode 'whatsapp' the reply opens WhatsApp to your number (nothing is stored on a server).
