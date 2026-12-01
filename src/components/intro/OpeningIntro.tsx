@@ -280,7 +280,7 @@ export default function OpeningIntro({ targetRef, onFinaleStart, onRevealStart, 
                 </span>
               </button>
               <p className="absolute left-0 right-0 top-[68%] px-[8cqw] text-center font-serif text-[6.2cqw] italic text-maroon">
-                {couple.bride} &amp; {couple.groom}
+                {couple.groom} &amp; {couple.bride}
               </p>
             </motion.div>
           )}
