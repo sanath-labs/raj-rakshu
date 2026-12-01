@@ -49,12 +49,11 @@ export default function Gallery() {
           <div className="w-24 h-px bg-gold/50 mx-auto mt-6" />
         </ScrollReveal>
 
-        <div className="columns-2 md:columns-3 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
           {images.map((item, idx) => (
             <ScrollReveal
               key={item.src + idx}
               delay={(idx % 3) * 0.1}
-              className="mb-4 break-inside-avoid"
             >
               <div
                 onClick={() => setSelectedIndex(idx)}
@@ -64,7 +63,7 @@ export default function Gallery() {
                   src={item.src}
                   alt={item.alt}
                   label={item.alt}
-                  className="w-full aspect-[3/4] transition-transform duration-500 group-hover:scale-105"
+                  className="w-full h-auto transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-maroon-dark/0 group-hover:bg-maroon-dark/30 transition-colors flex items-center justify-center">
                   <Eye className="w-7 h-7 text-champagne opacity-0 group-hover:opacity-100 transition-opacity" />
