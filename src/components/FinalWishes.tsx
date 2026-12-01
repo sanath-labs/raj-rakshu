@@ -16,8 +16,9 @@ export default function FinalWishes() {
         <div className="w-36 h-36 mx-auto rounded-full overflow-hidden border-2 border-gold/60 shadow-2xl mb-8 bg-maroon">
           <SafeImage
             src={weddingData.images.coupleMain}
-            alt={`${weddingData.couple.bride} & ${weddingData.couple.groom}`}
-            label={`${weddingData.couple.bride} & ${weddingData.couple.groom}`}
+            alt={`${weddingData.couple.groom} & ${weddingData.couple.bride}`}
+            label={`${weddingData.couple.groom} & ${weddingData.couple.bride}`}
+            position="50% 25%"
             className="w-full h-full"
           />
         </div>
@@ -30,7 +31,7 @@ export default function FinalWishes() {
           With love
         </p>
         <p className="font-script text-4xl md:text-5xl text-gold-light mb-4">
-          {weddingData.couple.bride} &amp; {weddingData.couple.groom}
+          {weddingData.couple.groom} &amp; {weddingData.couple.bride}
         </p>
         <p className="font-serif tracking-widest text-sm text-champagne/70 mb-10">
           {formattedDate} &bull; {weddingData.wedding.city}
