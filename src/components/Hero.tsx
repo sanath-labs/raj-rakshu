@@ -71,9 +71,9 @@ export default function Hero({ phase, cardRef }: HeroProps) {
             {hero.announcement}
           </motion.p>
           <motion.h1 variants={item} className="mt-4 font-serif font-medium leading-[1.02] text-maroon">
-            <span className="block text-6xl sm:text-7xl">{couple.bride}</span>
-            <span className="my-2 block text-4xl italic text-rose sm:text-5xl">&amp;</span>
             <span className="block text-6xl sm:text-7xl">{couple.groom}</span>
+            <span className="my-2 block text-4xl italic text-rose sm:text-5xl">&amp;</span>
+            <span className="block text-6xl sm:text-7xl">{couple.bride}</span>
           </motion.h1>
           <motion.p variants={item} className="mx-auto mt-6 max-w-sm font-serif text-xl leading-snug text-maroon/90 lg:mx-0">
             {hero.invitation}
