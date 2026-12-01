@@ -11,7 +11,6 @@ import LoveStory from "./components/LoveStory";
 import Events from "./components/Events";
 import Gallery from "./components/Gallery";
 import VideoGallery from "./components/VideoGallery";
-import Family from "./components/Family";
 import Venue from "./components/Venue";
 import RSVP from "./components/RSVP";
 import FinalWishes from "./components/FinalWishes";
@@ -71,7 +70,7 @@ export default function App() {
               href="#home"
               className="font-script text-xl sm:text-2xl text-maroon-dark hover:text-gold-dark transition truncate max-w-[140px] sm:max-w-none"
             >
-              {weddingData.couple.bride} &amp; {weddingData.couple.groom}
+              {weddingData.couple.groom} &amp; {weddingData.couple.bride}
             </a>
             <div className="flex items-center gap-4 md:gap-7 overflow-x-auto text-xs md:text-sm font-sans uppercase tracking-wider">
               {navLinks.map((link) => (
@@ -101,8 +100,6 @@ export default function App() {
           <Gallery />
           <div className="section-divider" />
           <VideoGallery />
-          <div className="section-divider" />
-          <Family />
           <div className="section-divider" />
           <Venue />
           <div className="section-divider" />
