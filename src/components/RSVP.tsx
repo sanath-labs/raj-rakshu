@@ -30,7 +30,7 @@ export default function RSVP() {
   };
 
   const whatsappText = encodeURIComponent(
-    `Hello! Regarding ${weddingData.couple.bride} & ${weddingData.couple.groom}'s wedding — ${
+    `Hello! Regarding ${weddingData.couple.groom} & ${weddingData.couple.bride}'s wedding — ${
       name ? `This is ${name}. ` : ""
     }${
       attending === "no"
