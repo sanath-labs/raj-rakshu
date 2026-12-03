@@ -10,7 +10,6 @@ import Countdown from "./components/Countdown";
 import LoveStory from "./components/LoveStory";
 import Events from "./components/Events";
 import Gallery from "./components/Gallery";
-import VideoGallery from "./components/VideoGallery";
 import Venue from "./components/Venue";
 import RSVP from "./components/RSVP";
 import FinalWishes from "./components/FinalWishes";
@@ -98,8 +97,6 @@ export default function App() {
           <Events />
           <div className="section-divider" />
           <Gallery />
-          <div className="section-divider" />
-          <VideoGallery />
           <div className="section-divider" />
           <Venue />
           <div className="section-divider" />

@@ -114,11 +114,11 @@ export const weddingData: WeddingData = {
     invitation: 'Request the pleasure of your company with family & friends on the occasion of their marriage',
   },
 
-  // Background music. Put your song at public/assets/music/wedding-song.wav (or .mp3)
+  // Background music. Put your song at public/assets/music/wedding-song.mp3
   music: {
     enabled: true,
-    src: '/assets/music/wedding-song.wav',
-    volume: 0.45,
+    src: '/assets/music/wedding-song.mp3',
+    volume: 0.5,
   },
 
   // Couple photos and transparent PNGs. Put files in public/assets/images/

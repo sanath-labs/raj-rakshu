@@ -18,14 +18,34 @@ export default function MusicPlayer({ autoStart = false }: MusicPlayerProps) {
     audio.volume = weddingData.music.volume ?? 0.5;
     audioRef.current = audio;
 
-    if (autoStart) {
+    let unlockCleanup: (() => void) | null = null;
+
+    const tryPlay = () => {
       audio
         .play()
-        .then(() => setIsPlaying(true))
-        .catch(() => setIsPlaying(false));
+        .then(() => {
+          setIsPlaying(true);
+          unlockCleanup?.();
+          unlockCleanup = null;
+        })
+        .catch(() => {
+          setIsPlaying(false);
+        });
+    };
+
+    if (autoStart) {
+      tryPlay();
+      const onFirstInteract = () => tryPlay();
+      window.addEventListener("pointerdown", onFirstInteract, { once: true });
+      window.addEventListener("keydown", onFirstInteract, { once: true });
+      unlockCleanup = () => {
+        window.removeEventListener("pointerdown", onFirstInteract);
+        window.removeEventListener("keydown", onFirstInteract);
+      };
     }
 
     return () => {
+      unlockCleanup?.();
       audio.pause();
       audioRef.current = null;
     };
