@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { motion } from "framer-motion";
-import { Heart, MessageCircle, Check } from "lucide-react";
+import { Heart, Check } from "lucide-react";
 import { weddingData } from "../config/weddingData";
 import ScrollReveal from "./ScrollReveal";
 
@@ -11,11 +11,12 @@ export default function RSVP() {
   const [attending, setAttending] = useState<"yes" | "no" | null>("yes");
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
   if (!weddingData.rsvp.enabled) return null;
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!name.trim()) {
       setError("Please enter your name.");
@@ -26,18 +27,37 @@ export default function RSVP() {
       return;
     }
     setError("");
+
+    const endpoint = weddingData.rsvp.endpointUrl?.trim();
+    if (endpoint) {
+      setSubmitting(true);
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            ...(weddingData.rsvp.accessKey ? { access_key: weddingData.rsvp.accessKey } : {}),
+            subject: `New Wedding RSVP from ${name.trim()} — ${weddingData.couple.groom} & ${weddingData.couple.bride}`,
+            from_name: "Wedding E-Invitation",
+            name: name.trim(),
+            phone: phone.trim() || "Not provided",
+            guests: Number(guests),
+            attending: attending === "yes" ? "Joyfully Accept" : "Regretfully Decline",
+            message: message.trim() || "No message",
+          }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.success === false) throw new Error("Failed to send RSVP");
+      } catch {
+        setError("Could not send right now. Please try again.");
+        setSubmitting(false);
+        return;
+      }
+      setSubmitting(false);
+    }
+
     setSubmitted(true);
   };
-
-  const whatsappText = encodeURIComponent(
-    `Hello! Regarding ${weddingData.couple.groom} & ${weddingData.couple.bride}'s wedding — ${
-      name ? `This is ${name}. ` : ""
-    }${
-      attending === "no"
-        ? "Regretfully unable to attend."
-        : `Joyfully accepting (${guests} guest${Number(guests) > 1 ? "s" : ""}).`
-    }`
-  );
 
   return (
     <section id="rsvp" className="py-20 md:py-28 px-6 md:px-8 bg-champagne/40">
@@ -64,21 +84,11 @@ export default function RSVP() {
                 <Heart className="w-7 h-7 fill-maroon/20" />
               </div>
               <h3 className="font-serif text-2xl text-maroon-dark mb-2">Thank you, {name}!</h3>
-              <p className="font-sans text-sm text-maroon-dark/75 mb-4">
-                Your response has been recorded locally.
+              <p className="font-sans text-sm text-maroon-dark/75">
+                {weddingData.rsvp.endpointUrl
+                  ? "Your RSVP has been sent. We look forward to celebrating with you!"
+                  : "Your response has been recorded on this page."}
               </p>
-              <p className="text-xs text-gold-dark/80 mb-6">
-                Note: Connect this form to Firebase, Supabase, or your backend API to persist RSVPs.
-              </p>
-              <a
-                href={`https://wa.me/${weddingData.rsvp.whatsappNumber}?text=${whatsappText}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-maroon-dark text-champagne text-sm font-sans hover:bg-maroon transition"
-              >
-                <MessageCircle className="w-4 h-4" />
-                <span>Send on WhatsApp</span>
-              </a>
             </motion.div>
           ) : (
             <form
@@ -176,26 +186,11 @@ export default function RSVP() {
 
               <button
                 type="submit"
-                className="w-full bg-maroon-dark text-champagne rounded-full px-8 py-3.5 font-serif text-lg hover:bg-maroon transition-colors shadow-md"
+                disabled={submitting}
+                className="w-full bg-maroon-dark text-champagne rounded-full px-8 py-3.5 font-serif text-lg hover:bg-maroon transition-colors shadow-md disabled:opacity-60"
               >
-                Send RSVP
+                {submitting ? "Sending..." : "Send RSVP"}
               </button>
-
-              <p className="text-center text-xs text-maroon-dark/55 font-sans">
-                RSVP form is ready for Firebase, Supabase, or custom backend integration.
-              </p>
-
-              <div className="pt-2 text-center border-t border-gold/15">
-                <a
-                  href={`https://wa.me/${weddingData.rsvp.whatsappNumber}?text=${whatsappText}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm font-sans text-gold-dark hover:text-maroon transition pt-2"
-                >
-                  <MessageCircle className="w-4 h-4" />
-                  <span>Or reply directly on WhatsApp</span>
-                </a>
-              </div>
             </form>
           )}
         </ScrollReveal>

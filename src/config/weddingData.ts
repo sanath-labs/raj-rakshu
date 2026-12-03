@@ -79,8 +79,10 @@ export interface WeddingData {
     deadline: string
     mode: 'whatsapp' | 'endpoint' | 'none'
     whatsappNumber: string // country code + number, no + or spaces
-    endpointUrl: string // used only if mode is 'endpoint' (Firebase, Supabase, Google Sheets, etc.)
+    endpointUrl: string // used only if mode is 'endpoint' (Web3Forms, Formspree, etc.)
+    accessKey?: string // Web3Forms access key
   }
+  contacts: string[]
 }
 
 /* ------------------------------ data ------------------------------ */
@@ -95,7 +97,7 @@ export const weddingData: WeddingData = {
   wedding: {
     dateTime: '2026-12-13T11:35:00+05:30',
     timeZone: 'Asia/Kolkata',
-    city: 'Byndooru, Udupi Dist.',
+    city: 'Byndooru, Kundapur Taluk, Udupi Dist.',
   },
 
   // The door opening video and its pictures (already added for you).
@@ -212,9 +214,9 @@ export const weddingData: WeddingData = {
 
   // Set enabled to true only for the events you are having. Fill in your real dates and venues.
   events: [
-    { id: 'haldi', enabled: false, title: 'Haldi ceremony', startsAt: '2026-12-12T10:00:00+05:30', venueName: 'Groom Residency', address: 'Niduvanki, Golihole', description: 'Traditional haldi ceremony with family and friends.', icon: '/assets/decorations/haldi.png', mapsUrl: 'https://maps.app.goo.gl/mHuHHrdZpm135y7q6' },
-    { id: 'mehendi', enabled: true, title: 'Mehandhi ceremony', startsAt: '2026-12-12T18:30:00+05:30', venueName: 'Groom Residency', address: 'Niduvanki, Golihole', description: 'Saturday, 12 December 2026 at 6:30 p.m. — at Groom Residency.', icon: '/assets/decorations/mehendi.png', mapsUrl: 'https://maps.app.goo.gl/mHuHHrdZpm135y7q6' },
-    { id: 'sangeet', enabled: true, title: 'Sangeet ceremony', startsAt: '2026-12-12T20:00:00+05:30', venueName: 'Groom Residency', address: 'Niduvanki, Golihole', description: 'An evening of music, dance, and celebration at Groom Residency.', icon: '/assets/decorations/sangeet.png', mapsUrl: 'https://maps.app.goo.gl/mHuHHrdZpm135y7q6' },
+    { id: 'haldi', enabled: false, title: 'Haldi ceremony', startsAt: '2026-12-12T10:00:00+05:30', venueName: 'Groom Residency', address: 'Niduvanki, Golihole', description: 'Traditional haldi ceremony with family and friends.', icon: '/assets/decorations/haldi.png', mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Niduvanki,+Golihole,+Karnataka' },
+    { id: 'mehendi', enabled: true, title: 'Mehandhi ceremony', startsAt: '2026-12-12T18:30:00+05:30', venueName: 'Groom Residency', address: 'Niduvanki, Golihole', description: 'Saturday, 12 December 2026 at 6:30 p.m. — at Groom Residency.', icon: '/assets/decorations/mehendi.png', mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Niduvanki,+Golihole,+Karnataka' },
+    { id: 'sangeet', enabled: true, title: 'Sangeet ceremony', startsAt: '2026-12-12T20:00:00+05:30', venueName: 'Groom Residency', address: 'Niduvanki, Golihole', description: 'An evening of music, dance, and celebration at Groom Residency.', icon: '/assets/decorations/sangeet.png', mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Niduvanki,+Golihole,+Karnataka' },
     { id: 'wedding', enabled: true, title: 'Wedding Muhurtha', startsAt: '2026-12-13T11:35:00+05:30', venueName: 'J. N. R. Kalamandira', address: 'Yadthare, Byndooru, Kundapur Taluk, Udupi Dist.', description: 'Sunday, 13 December 2026 — Muhurtha at 11:35 a.m. Presence in blessings only.', icon: '/assets/decorations/wedding.png', mapsUrl: '' },
   ],
 
@@ -222,15 +224,18 @@ export const weddingData: WeddingData = {
     name: 'J. N. R. Kalamandira',
     address: 'Yadthare, Byndooru, Kundapur Taluk, Udupi Dist.',
     mapsQuery: 'JNR Kalamandira, Yadthare, Byndoor, Udupi',
-    directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=JNR+Kalamandira,+Yadthare,+Byndoor,+Udupi',
+    directionsUrl: 'https://www.google.com/maps/search/?api=1&query=JNR+Kalamandira,+Yadthare,+Byndoor,+Udupi',
   },
 
   // RSVP: with mode 'whatsapp' the reply opens WhatsApp to your number (nothing is stored on a server).
   rsvp: {
     enabled: true,
     deadline: '',
-    mode: 'whatsapp',
-    whatsappNumber: '91XXXXXXXXXX',
-    endpointUrl: '',
+    mode: 'endpoint',
+    whatsappNumber: '917760676428',
+    endpointUrl: 'https://api.web3forms.com/submit',
+    accessKey: '59c8a242-fadc-4782-9a75-51c81669fb91',
   },
+
+  contacts: ['+91 77606 76428', '+91 99016 54456'],
 }

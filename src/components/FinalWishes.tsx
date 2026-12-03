@@ -1,4 +1,4 @@
-import { ArrowUp } from "lucide-react";
+import { ArrowUp, Phone } from "lucide-react";
 import { weddingData } from "../config/weddingData";
 import { formatWeddingDate } from "../utils/date";
 import ScrollReveal from "./ScrollReveal";
@@ -33,9 +33,29 @@ export default function FinalWishes() {
         <p className="font-script text-4xl md:text-5xl text-gold-light mb-4">
           {weddingData.couple.groom} &amp; {weddingData.couple.bride}
         </p>
-        <p className="font-serif tracking-widest text-sm text-champagne/70 mb-10">
+        <p className="font-serif tracking-widest text-sm text-champagne/70 mb-8">
           {formattedDate} &bull; {weddingData.wedding.city}
         </p>
+
+        {weddingData.contacts.length > 0 && (
+          <div className="mb-10">
+            <p className="font-sans text-xs uppercase tracking-[0.2em] text-gold-light/80 mb-3">
+              For Any Information
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              {weddingData.contacts.map((num) => (
+                <a
+                  key={num}
+                  href={`tel:${num.replace(/\s+/g, "")}`}
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-gold/30 text-sm font-sans text-champagne hover:bg-gold/20 transition"
+                >
+                  <Phone className="w-3.5 h-3.5 text-gold-light" />
+                  <span>{num}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
 
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}

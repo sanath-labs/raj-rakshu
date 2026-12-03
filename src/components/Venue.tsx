@@ -8,7 +8,7 @@ export default function Venue() {
     venue.latitude !== undefined && venue.longitude !== undefined
       ? `${venue.latitude},${venue.longitude}`
       : venue.mapsQuery;
-  const embedSrc = `https://maps.google.com/maps?q=${encodeURIComponent(query)}&z=15&output=embed`;
+  const embedSrc = `https://www.google.com/maps?q=${encodeURIComponent(query)}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
 
   return (
     <section id="venue" className="py-20 md:py-28 px-6 md:px-8 bg-cream">
@@ -29,7 +29,6 @@ export default function Venue() {
             <iframe
               title="Wedding Venue Map"
               src={embedSrc}
-              loading="lazy"
               allowFullScreen
               referrerPolicy="no-referrer-when-downgrade"
               className="w-full h-full border-0"

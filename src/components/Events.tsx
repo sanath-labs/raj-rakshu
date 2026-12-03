@@ -35,7 +35,7 @@ export default function Events() {
             const timeStr = formatWeddingTime(ev.startsAt, weddingData.wedding.timeZone);
             const mapsHref =
               ev.mapsUrl ||
-              `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
+              `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
                 `${ev.venueName}, ${ev.address}`
               )}`;
 
